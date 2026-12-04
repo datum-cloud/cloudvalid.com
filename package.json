@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "npm run lint:ts && npm run lint:md",
+    "lint": "pnpm run lint:ts && pnpm run lint:md",
     "lint:ts": "eslint .",
     "lint:md": "markdownlint-cli2 '**/*.md' '#node_modules'",
     "format:check": "prettier --check .",
@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.3",
-    "@astrojs/starlight": "^0.41.0",
+    "@astrojs/starlight": "^0.42.0",
     "@astrojs/starlight-tailwind": "^4.0.2",
     "@tailwindcss/vite": "^4.0.7",
     "astro": "^7.3.3",
@@ -30,16 +30,16 @@
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.6",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/parser": "^8.56.1",
-    "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/typography": "^0.5.19",
+    "@typescript-eslint/parser": "^8.56.1",
     "eslint": "^10.0.2",
     "eslint-plugin-astro": "^3.0.0",
-    "markdownlint-cli2": "^0.23.0",
+    "globals": "^17.14.0",
+    "markdownlint-cli2": "^0.24.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
-    "typescript-eslint": "^8.56.1",
-    "vite": "^6.4.4"
+    "typescript-eslint": "^8.56.1"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,astro}": [
@@ -47,20 +47,11 @@
       "prettier --write"
     ],
     "*.{md,mdx}": [
-      "npx markdownlint-cli --fix"
+      "pnpm dlx markdownlint-cli --fix"
     ],
     "*.{json,css,scss}": [
       "prettier --write"
     ]
   },
-  "overrides": {
-    "devalue": "5.9.3",
-    "lodash": "4.18.0",
-    "nanoid": "3.3.18",
-    "smol-toml": "1.9.0",
-    "source-map-js": "1.2.2",
-    "svgo": "4.1.0",
-    "zod": "4.6.6",
-    "js-yaml": "^4.3.1"
-  }
+  "packageManager": "pnpm@12.23.0"
 }
