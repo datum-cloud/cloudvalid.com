@@ -1,4 +1,4 @@
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS dependencies
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS dependencies
 WORKDIR /app
 # Node 26 ships no corepack, so install the pnpm that package.json's
 # packageManager pins. Dependency install scripts stay off.
@@ -22,7 +22,7 @@ EXPOSE 4321
 CMD ["pnpm", "run", "dev"]
 
 # Production stage
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS production
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
